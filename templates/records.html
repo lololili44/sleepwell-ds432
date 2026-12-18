@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Records | SleepWell</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>SleepWell</h1>
+
+        <nav aria-label="Main navigation">
+
+            <a href="{{ url_for('home') }}">Home</a>
+
+            <a href="{{ url_for('about') }}">About</a>
+
+            <a href="{{ url_for('records') }}"
+               aria-current="page">Records</a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="records">
+
+            <h2>Saved Sleep Records</h2>
+
+            <p>
+                These records are retrieved directly
+                from the SQLite database.
+            </p>
+
+            {% if public_mode %}
+
+            <p class="empty-message">
+                This is the public demo of SleepWell. To protect
+                privacy, database records are not listed here and
+                predictions made on this site are not saved.
+                SQLite storage is demonstrated on the local version.
+            </p>
+
+            {% else %}
+
+            <div class="record-count">
+
+                Total Records: {{ records | length }}
+
+            </div>
+
+            {% endif %}
+
+            {% if records %}
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th scope="col">Record ID</th>
+                            <th scope="col">Sleep Hours</th>
+                            <th scope="col">Bedtime</th>
+                            <th scope="col">Stress Level</th>
+                            <th scope="col">Physical Activity</th>
+                            <th scope="col">Sleep Quality</th>
+                            <th scope="col">Score / Confidence</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in records %}
+
+                        <tr>
+
+                            <td>{{ record.id }}</td>
+
+                            <td>{{ record.sleeping_hours }}</td>
+
+                            <td>{{ record.bedtime }}</td>
+
+                            <td>
+                                {{ record.stress_level | capitalize }}
+                            </td>
+
+                            <td>
+                                {{ record.physical_activity }} days
+                            </td>
+
+                            <td>
+
+                                <span class="quality-badge
+                                    {{ record.sleep_quality | lower }}">
+
+                                    {{ record.sleep_quality }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+                                {% if record.prediction_method == 'ml' %}
+                                    {{ record.score }}% (ML model)
+                                {% else %}
+                                    {{ record.score }} / 9 (rule-based)
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% elif not public_mode %}
+
+                <p class="empty-message">
+                    No records have been saved yet.
+                    Submit the sleep form to add a record.
+                </p>
+
+            {% endif %}
+
+            <p>
+                <small>
+                    New results are predicted by the trained
+                    ML model. Records marked "rule-based" were
+                    saved in Homework 1.
+                </small>
+            </p>
+
+            <a class="action-link"
+               href="{{ url_for('home') }}#information">
+
+                Add New Sleep Record
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>SleepWell</p>
+
+        <p>
+            DS432 - Group 1 -
+            Web Development for Data Science
+        </p>
+
+    </footer>
+
+</body>
+</html>

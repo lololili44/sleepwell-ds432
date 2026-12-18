@@ -1,0 +1,34 @@
+{
+  "features_used": [
+    "sleep_hours",
+    "bedtime_hours",
+    "activity_per_week"
+  ],
+  "target_source_column": "Sleep efficiency",
+  "target_or_sleep_outcome_columns_used_as_features": [],
+  "preprocessing_inside_pipeline": [
+    "preprocess",
+    "model"
+  ],
+  "subject_ids_unique": true,
+  "subject_id_overlap_train_test": 0,
+  "exact_duplicate_rows_in_file": 0,
+  "test_rows_whose_feature_values_also_occur_in_train": 78,
+  "test_rows": 90,
+  "repeated_holdout_30_splits": {
+    "accuracy_mean": 0.4819,
+    "accuracy_std": 0.0335,
+    "accuracy_min": 0.4,
+    "accuracy_max": 0.5444,
+    "macro_f1_mean": 0.3896,
+    "baseline_accuracy_mean": 0.4444,
+    "splits_where_model_beats_baseline": 24
+  },
+  "permutation_test_train_cv_macro_f1": {
+    "score": 0.3964,
+    "mean_score_with_shuffled_labels": 0.2988,
+    "p_value": 0.0198,
+    "n_permutations": 100
+  },
+  "reported_test_accuracy_unchanged": 0.4778
+}

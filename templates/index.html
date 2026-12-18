@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="SleepWell helps users explore and record their sleep habits.">
+
+    <title>SleepWell | Sleep Quality Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='app.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>SleepWell</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="{{ url_for('home') }}"
+               aria-current="page">Home</a>
+
+            <a href="{{ url_for('about') }}">About</a>
+
+            <a href="{{ url_for('records') }}">Records</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Introduction Section -->
+        <section class="sleep_quality">
+
+            <h2>Sleep Quality Prediction</h2>
+
+            <p>
+                Understand your sleep habits and
+                explore your sleep quality.
+            </p>
+
+            <button id="Start" type="button">
+                Start Now
+            </button>
+
+            <img
+                src="{{ url_for('static', filename='images/sleep.png') }}"
+                alt="A woman sleeping peacefully">
+
+        </section>
+
+        <!-- User Information Form -->
+        <section class="information" id="information">
+
+            <h2>Enter Your Information</h2>
+
+            <p>
+                Provide your sleep and lifestyle details
+                to receive a sleep quality result.
+            </p>
+
+            <form id="sleepForm"
+                  method="POST"
+                  action="{{ url_for('home') }}"
+                  novalidate>
+
+                <label for="sleepingHours">
+                    Daily Sleep Hours
+                </label>
+
+                <input
+                    type="number"
+                    id="sleepingHours"
+                    name="sleepingHours"
+                    min="0.1"
+                    max="24"
+                    step="any"
+                    placeholder="e.g., 8"
+                    value="{{ form_data.get('sleepingHours', '') }}"
+                    required
+                >
+
+                <label for="bedtime">
+                    Bedtime
+                </label>
+
+                <input
+                    type="time"
+                    id="bedtime"
+                    name="bedtime"
+                    value="{{ form_data.get('bedtime', '') }}"
+                    required
+                >
+
+                <label for="StressLevel">
+                    Stress Level
+                </label>
+
+                <select
+                    id="StressLevel"
+                    name="stressLevel"
+                    required
+                >
+                    <option value="">Select stress level</option>
+
+                    <option value="low"
+                        {% if form_data.get('stressLevel') == 'low' %}
+                            selected
+                        {% endif %}>
+                        Low
+                    </option>
+
+                    <option value="moderate"
+                        {% if form_data.get('stressLevel') == 'moderate' %}
+                            selected
+                        {% endif %}>
+                        Moderate
+                    </option>
+
+                    <option value="high"
+                        {% if form_data.get('stressLevel') == 'high' %}
+                            selected
+                        {% endif %}>
+                        High
+                    </option>
+
+                </select>
+
+                <label for="physicalActivity">
+                    Physical Activity per Week
+                </label>
+
+                <select
+                    id="physicalActivity"
+                    name="physicalActivity"
+                    required
+                >
+
+                    <option value="">Select activity level</option>
+
+                    {% for activity in ['0', '1-2', '3-4', '5-7'] %}
+
+                    <option value="{{ activity }}"
+                        {% if form_data.get('physicalActivity') == activity %}
+                            selected
+                        {% endif %}>
+                        {{ activity }} days
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button id="predictsleep" type="submit">
+                    Predict Sleep Quality
+                </button>
+
+            </form>
+
+            <!-- Server-side Validation Error -->
+            <p id="erroemeassage" role="alert">{{ error or '' }}</p>
+
+            <!-- Dynamic Result -->
+            <div id="result" aria-live="polite">
+
+                {% if result %}
+
+                    <h3>Predicted Sleep Quality (ML Model)</h3>
+
+                    <h2>{{ result.sleep_quality }}</h2>
+
+                    <p class="success-message">
+                        {% if public_mode %}
+                            Public demo: this prediction was not saved.
+                        {% else %}
+                            Your record has been saved successfully.
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <strong>Sleep Hours:</strong>
+                        {{ result.sleeping_hours }}
+                    </p>
+
+                    <p>
+                        <strong>Bedtime:</strong>
+                        {{ result.bedtime }}
+                    </p>
+
+                    <p>
+                        <strong>Stress Level:</strong>
+                        {{ result.stress_level | capitalize }}
+                    </p>
+
+                    <p>
+                        <strong>Physical Activity:</strong>
+                        {{ result.physical_activity }} days
+                    </p>
+
+                    <p>
+                        <strong>Model Confidence:</strong>
+                        {{ result.score }}%
+                    </p>
+
+                    <a class="action-link"
+                       href="{{ url_for('records') }}">
+                        View Saved Records
+                    </a>
+
+                {% else %}
+
+                    <h3>Sleep Quality Result</h3>
+
+                    <p>
+                        Your sleep quality result
+                        will appear here.
+                    </p>
+
+                {% endif %}
+
+                <p>
+                    <small>
+                        Note: This result is predicted by a
+                        scikit-learn model trained on a public
+                        sleep efficiency dataset (sleep hours,
+                        bedtime and physical activity). Stress
+                        level is saved with your record but is not
+                        used by the model. It is not a medical
+                        assessment.
+                    </small>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works">
+
+            <h2>How It Works</h2>
+
+            <h3>1 - Enter Your Information</h3>
+
+            <p>
+                Provide details about your sleep
+                habits and lifestyle.
+            </p>
+
+            <h3>2 - Validate Inputs</h3>
+
+            <p>
+                Flask receives and validates
+                the submitted information.
+            </p>
+
+            <h3>3 - Get a Result</h3>
+
+            <p>
+                A trained machine learning model
+                predicts a sleep quality category.
+            </p>
+
+            <h3>4 - Save Your Record</h3>
+
+            <p>
+                Valid sleep information and results
+                are saved in the SQLite database.
+            </p>
+
+        </section>
+
+        <!-- Saved Records -->
+        <section class="records">
+
+            <h2>Saved Sleep Records</h2>
+
+            <p>
+                View sleep information and results
+                stored in the SleepWell database.
+            </p>
+
+            <a class="action-link"
+               href="{{ url_for('records') }}">
+                View All Records
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SleepWell</p>
+
+        <p>
+            DS432 - Group 1 -
+            Web Development for Data Science
+        </p>
+    </footer>
+
+</body>
+</html>

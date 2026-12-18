@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sleepwell
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --bind 0.0.0.0:$PORT
+    healthCheckPath: /health
+    envVars:
+      - key: SLEEPWELL_PUBLIC_MODE
+        value: "1"

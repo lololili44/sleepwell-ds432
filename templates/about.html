@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Learn about SleepWell, its objectives,
+                   target users, and future development.">
+
+    <title>About | SleepWell</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='app.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>SleepWell</h1>
+
+        <nav aria-label="Main navigation">
+
+            <a href="{{ url_for('home') }}">Home</a>
+
+            <a href="{{ url_for('about') }}"
+               aria-current="page">About</a>
+
+            <a href="{{ url_for('records') }}">Records</a>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- About Introduction -->
+        <section class="about">
+
+            <h2>About SleepWell</h2>
+
+            <p>
+                SleepWell is a web-based project developed
+                for the DS432 Web Development for Data Science
+                course.
+            </p>
+
+            <p>
+                The website allows users to enter information
+                about their sleeping habits and lifestyle
+                to receive a sleep quality result.
+            </p>
+
+            <p>
+                The project uses Flask and SQLite to process,
+                validate, and store sleep information.
+            </p>
+
+        </section>
+
+        <!-- Problem Statement -->
+        <section class="problem">
+
+            <h2>Problem Statement</h2>
+
+            <p>
+                Many people do not fully understand how their
+                daily habits, such as sleeping hours, stress,
+                and physical activity, may relate to sleep quality.
+            </p>
+
+            <p>
+                SleepWell provides a simple way for users
+                to explore these factors through an
+                interactive web interface.
+            </p>
+
+        </section>
+
+        <!-- Target Users -->
+        <section class="target">
+
+            <h2>Target Users</h2>
+
+            <p>
+                SleepWell is designed for students, employees,
+                and individuals who are interested in
+                understanding their sleep habits.
+            </p>
+
+        </section>
+
+        <!-- Project Objectives -->
+        <section class="objectives">
+
+            <h2>Project Objectives</h2>
+
+            <ul>
+                <li>
+                    Create an interactive and user-friendly
+                    website for entering sleep information.
+                </li>
+
+                <li>
+                    Connect the existing website to Flask.
+                </li>
+
+                <li>
+                    Validate user inputs on the server.
+                </li>
+
+                <li>
+                    Store valid sleep records in
+                    an SQLite database.
+                </li>
+
+                <li>
+                    Display saved records using
+                    database queries.
+                </li>
+
+                <li>
+                    Prepare the application for
+                    machine learning integration.
+                </li>
+            </ul>
+
+        </section>
+
+        <!-- Inputs Used -->
+        <section class="inputs">
+
+            <h2>Inputs Used</h2>
+
+            <p>
+                SleepWell uses four inputs:
+            </p>
+
+            <ul>
+                <li>Daily Sleep Hours</li>
+                <li>Bedtime</li>
+                <li>Stress Level</li>
+                <li>Physical Activity per Week</li>
+            </ul>
+
+        </section>
+
+        <!-- Expected Output -->
+        <section class="outputs">
+
+            <h2>Expected Output</h2>
+
+            <p>
+                Based on the entered information,
+                the website displays one of three
+                sleep quality categories:
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Good:</strong>
+                    Higher predicted sleep efficiency (85% or more).
+                </li>
+
+                <li>
+                    <strong>Fair:</strong>
+                    Moderate predicted sleep efficiency (75% to below 85%).
+                </li>
+
+                <li>
+                    <strong>Poor:</strong>
+                    Lower predicted sleep efficiency (below 75%).
+                </li>
+            </ul>
+
+            <p>
+                The result is predicted by a scikit-learn
+                Random Forest model trained on the public
+                Sleep Efficiency Dataset (Kaggle). The model
+                uses sleep hours, bedtime and physical activity;
+                stress level is saved but not used by the model
+                because the dataset does not record it.
+            </p>
+
+            <p>
+                The result is for educational purposes
+                and is not a medical assessment.
+            </p>
+
+        </section>
+
+        <!-- Future Development -->
+        <section class="future">
+
+            <h2>Future Development</h2>
+
+            <p>
+                SleepWell will be expanded with
+                additional features:
+            </p>
+
+            <ul>
+                <li>
+                    Integrate a trained machine learning
+                    model for sleep quality prediction.
+                </li>
+
+                <li>
+                    Provide a prediction API.
+                </li>
+
+                <li>
+                    Deploy the Flask application online.
+                </li>
+
+                <li>
+                    Display historical sleep records
+                    and additional insights.
+                </li>
+            </ul>
+
+        </section>
+
+        <!-- Group Members -->
+        <section class="members">
+
+            <h2>Group Members</h2>
+
+            <p>
+                SleepWell was developed by DS432 Group 1.
+                Member names, university IDs and contributions
+                are listed in the private submission
+                documentation and are not published online.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>SleepWell</p>
+
+        <p>
+            DS432 - Group 1 -
+            Web Development for Data Science
+        </p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+{
+  "trained_at_utc": "2026-12-18T16:22:48+00:00",
+  "dataset": {
+    "name": "Sleep Efficiency Dataset",
+    "publisher": "Equilibriumm (Kaggle)",
+    "url": "https://www.kaggle.com/datasets/equilibriumm/sleep-efficiency",
+    "file": "data/Sleep_Efficiency.csv",
+    "sha256": "1e2a1c44f992c49b18b31fc53e268601f1a8c940a270282e0e11d7739cc92793",
+    "rows_in_file": 452,
+    "columns_in_file": 15,
+    "rows_used": 446
+  },
+  "features": [
+    "sleep_hours",
+    "bedtime_hours",
+    "activity_per_week"
+  ],
+  "target": "sleep_quality (Good / Fair / Poor) from Sleep efficiency",
+  "label_thresholds": {
+    "Good": ">= 0.85",
+    "Fair": ">= 0.75 and < 0.85",
+    "Poor": "< 0.75"
+  },
+  "class_counts": {
+    "Good": 200,
+    "Poor": 149,
+    "Fair": 97
+  },
+  "split": {
+    "test_size": 0.2,
+    "stratified": true,
+    "random_state": 42,
+    "train_rows": 356,
+    "test_rows": 90
+  },
+  "cv_macro_f1_on_train": {
+    "LogisticRegression": 0.3444,
+    "RandomForestClassifier": 0.3964
+  },
+  "selected_model": "RandomForestClassifier",
+  "test_accuracy": 0.4778,
+  "test_macro_f1": 0.3801,
+  "baseline_most_frequent_accuracy": 0.4444,
+  "per_class": {
+    "Good": {
+      "precision": 0.5077,
+      "recall": 0.825,
+      "f1-score": 0.6286,
+      "support": 40.0
+    },
+    "Fair": {
+      "precision": 0.2727,
+      "recall": 0.15,
+      "f1-score": 0.1935,
+      "support": 20.0
+    },
+    "Poor": {
+      "precision": 0.5,
+      "recall": 0.2333,
+      "f1-score": 0.3182,
+      "support": 30.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Good",
+      "Fair",
+      "Poor"
+    ],
+    "matrix": [
+      [
+        33,
+        3,
+        4
+      ],
+      [
+        14,
+        3,
+        3
+      ],
+      [
+        18,
+        5,
+        7
+      ]
+    ]
+  },
+  "scikit_learn_version": "1.9.1",
+  "numpy_version": "2.5.3",
+  "pandas_version": "3.0.5"
+}
