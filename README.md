@@ -2,10 +2,10 @@
 
 SleepWell is a Flask web application, built by DS432 Group 1 (Web Development for Data Science, Taibah University). Users enter their sleep habits, a trained scikit-learn model predicts a sleep quality category (Good / Fair / Poor), and each valid entry is saved in a local SQLite database.
 
-**Public deployment (Render):** https://PENDING
+**Public deployment (Render):** https://sleepwell-ds432.onrender.com
 
-- Health check: https://PENDING/health
-- Prediction API: `POST https://PENDING/predict`
+- Health check: https://sleepwell-ds432.onrender.com/health
+- Prediction API: `POST https://sleepwell-ds432.onrender.com/predict`
 
 > The free Render service sleeps when it is idle, so the first request after a pause can take up to about a minute.
 
@@ -138,8 +138,8 @@ curl.exe -i -X POST http://127.0.0.1:5000/predict -H "Content-Type: application/
 curl (macOS/Linux, or Git Bash):
 
 ```bash
-curl https://PENDING/health
-curl -X POST https://PENDING/predict -H "Content-Type: application/json" \
+curl https://sleepwell-ds432.onrender.com/health
+curl -X POST https://sleepwell-ds432.onrender.com/predict -H "Content-Type: application/json" \
   -d '{"sleepingHours": 8, "bedtime": "22:30", "stressLevel": "low", "physicalActivity": "3-4"}'
 ```
 
