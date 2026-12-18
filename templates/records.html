@@ -41,10 +41,12 @@
 
             <h2>Saved Sleep Records</h2>
 
+            {% if not public_mode %}
             <p>
                 These records are retrieved directly
                 from the SQLite database.
             </p>
+            {% endif %}
 
             {% if public_mode %}
 
@@ -143,6 +145,7 @@
 
             {% endif %}
 
+            {% if not public_mode %}
             <p>
                 <small>
                     New results are predicted by the trained
@@ -150,6 +153,7 @@
                     saved in Homework 1.
                 </small>
             </p>
+            {% endif %}
 
             <a class="action-link"
                href="{{ url_for('home') }}#information">

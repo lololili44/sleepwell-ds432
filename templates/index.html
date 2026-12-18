@@ -231,7 +231,8 @@
                         scikit-learn model trained on a public
                         sleep efficiency dataset (sleep hours,
                         bedtime and physical activity). Stress
-                        level is saved with your record but is not
+                        level is {% if public_mode %}collected{% else %}saved
+                        with your record{% endif %} but is not
                         used by the model. It is not a medical
                         assessment.
                     </small>
